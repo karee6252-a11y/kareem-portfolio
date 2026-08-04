@@ -4,7 +4,6 @@ import * as THREE from 'three'
 const canvas = document.getElementById('scene')
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* ---------------- 3D scene ---------------- */
 const renderer = new THREE.WebGLRenderer({
   canvas,
   antialias: true,
@@ -14,110 +13,186 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.setClearColor(0x000000, 0)
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = 1.25
 
 const scene = new THREE.Scene()
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100)
-camera.position.set(0, 0.15, 5.2)
+const fogColor = new THREE.Color(0x03050a)
+scene.fog = new THREE.FogExp2(fogColor, 0.045)
 
-const group = new THREE.Group()
-scene.add(group)
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100)
+camera.position.set(0, 0.2, 6.2)
 
-const accent = 0xc9a86a
-const steel = 0x7f93a8
-const ink = 0x1a1d24
+const root = new THREE.Group()
+scene.add(root)
 
-const ambient = new THREE.AmbientLight(0xffffff, 0.35)
-scene.add(ambient)
+const CYAN = 0x3de7ff
+const BLUE = 0x6d7cff
+const DEEP = 0x0a1220
 
-const key = new THREE.DirectionalLight(0xfff2d8, 1.15)
-key.position.set(3.5, 4, 2.5)
+scene.add(new THREE.AmbientLight(0x6f87ff, 0.35))
+
+const key = new THREE.DirectionalLight(0xbffcff, 1.35)
+key.position.set(4, 5, 3)
 scene.add(key)
 
-const rim = new THREE.DirectionalLight(0x8aa4bc, 0.55)
-rim.position.set(-4, -1, -2)
+const rim = new THREE.DirectionalLight(0x6d7cff, 0.85)
+rim.position.set(-5, -1, -3)
 scene.add(rim)
 
-const point = new THREE.PointLight(accent, 1.4, 12)
-point.position.set(1.2, 0.8, 2.2)
-scene.add(point)
+const neonA = new THREE.PointLight(CYAN, 2.4, 16)
+neonA.position.set(2.2, 1.2, 2.5)
+scene.add(neonA)
 
-// Core icosahedron
-const icoGeo = new THREE.IcosahedronGeometry(1.15, 1)
-const icoMat = new THREE.MeshStandardMaterial({
-  color: ink,
-  metalness: 0.78,
-  roughness: 0.28,
-  flatShading: true,
-})
-const ico = new THREE.Mesh(icoGeo, icoMat)
-group.add(ico)
+const neonB = new THREE.PointLight(BLUE, 1.8, 14)
+neonB.position.set(-2.4, -0.8, 1.5)
+scene.add(neonB)
 
-const wire = new THREE.LineSegments(
-  new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.18, 1)),
-  new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.42 }),
+// Giant core
+const core = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.55, 2),
+  new THREE.MeshStandardMaterial({
+    color: DEEP,
+    metalness: 0.95,
+    roughness: 0.18,
+    flatShading: true,
+    emissive: 0x102033,
+    emissiveIntensity: 0.55,
+  }),
 )
-group.add(wire)
+root.add(core)
 
-// Orbit rings
-const ringMat = new THREE.MeshBasicMaterial({
-  color: steel,
-  transparent: true,
-  opacity: 0.28,
-  side: THREE.DoubleSide,
-})
-const ringA = new THREE.Mesh(new THREE.RingGeometry(1.7, 1.735, 128), ringMat)
-ringA.rotation.x = Math.PI / 2.4
-group.add(ringA)
-
-const ringB = new THREE.Mesh(
-  new THREE.RingGeometry(2.15, 2.18, 128),
-  new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.2, side: THREE.DoubleSide }),
+const coreWire = new THREE.LineSegments(
+  new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.62, 1)),
+  new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.55 }),
 )
-ringB.rotation.x = Math.PI / 1.7
-ringB.rotation.z = 0.4
-group.add(ringB)
+root.add(coreWire)
 
-// Floating nodes
-const nodeGeo = new THREE.SphereGeometry(0.045, 16, 16)
-const nodes = []
-for (let i = 0; i < 18; i++) {
-  const mat = new THREE.MeshStandardMaterial({
-    color: i % 3 === 0 ? accent : steel,
+// Torus knot energy shell
+const knot = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1.05, 0.18, 220, 28, 2, 3),
+  new THREE.MeshStandardMaterial({
+    color: 0x10233a,
     metalness: 0.9,
-    roughness: 0.2,
-    emissive: i % 3 === 0 ? accent : 0x000000,
-    emissiveIntensity: i % 3 === 0 ? 0.25 : 0,
-  })
-  const node = new THREE.Mesh(nodeGeo, mat)
-  const a = (i / 18) * Math.PI * 2
-  const r = 1.85 + (i % 4) * 0.18
-  node.position.set(Math.cos(a) * r, Math.sin(a * 1.7) * 0.55, Math.sin(a) * r * 0.55)
-  group.add(node)
-  nodes.push({ mesh: node, a, r, speed: 0.15 + (i % 5) * 0.03 })
-}
-
-// Soft particle field
-const count = 120
-const positions = new Float32Array(count * 3)
-for (let i = 0; i < count; i++) {
-  positions[i * 3] = (Math.random() - 0.5) * 14
-  positions[i * 3 + 1] = (Math.random() - 0.5) * 8
-  positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2
-}
-const pointsGeo = new THREE.BufferGeometry()
-pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-const points = new THREE.Points(
-  pointsGeo,
-  new THREE.PointsMaterial({ color: 0xc9a86a, size: 0.018, transparent: true, opacity: 0.45 }),
+    roughness: 0.22,
+    emissive: CYAN,
+    emissiveIntensity: 0.22,
+  }),
 )
-scene.add(points)
+knot.scale.setScalar(1.55)
+root.add(knot)
 
-group.position.set(1.55, 0.2, 0)
-if (window.innerWidth < 860) {
-  group.position.set(0, 0.85, 0)
-  group.scale.setScalar(0.82)
-  camera.position.z = 5.8
+const knotWire = new THREE.LineSegments(
+  new THREE.WireframeGeometry(new THREE.TorusKnotGeometry(1.05, 0.18, 100, 12, 2, 3)),
+  new THREE.LineBasicMaterial({ color: BLUE, transparent: true, opacity: 0.28 }),
+)
+knotWire.scale.setScalar(1.55)
+root.add(knotWire)
+
+// Orbital rings
+function makeRing(inner, outer, color, opacity, rx, rz) {
+  const mesh = new THREE.Mesh(
+    new THREE.RingGeometry(inner, outer, 180),
+    new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide }),
+  )
+  mesh.rotation.x = rx
+  mesh.rotation.z = rz
+  root.add(mesh)
+  return mesh
 }
+
+const ring1 = makeRing(2.35, 2.39, CYAN, 0.55, Math.PI / 2.15, 0.15)
+const ring2 = makeRing(2.85, 2.9, BLUE, 0.35, Math.PI / 1.65, -0.4)
+const ring3 = makeRing(3.35, 3.38, CYAN, 0.22, Math.PI / 2.8, 0.7)
+
+// Outer octahedrons
+const satellites = []
+for (let i = 0; i < 8; i++) {
+  const geo = new THREE.OctahedronGeometry(0.16 + (i % 3) * 0.04, 0)
+  const mat = new THREE.MeshStandardMaterial({
+    color: DEEP,
+    metalness: 0.95,
+    roughness: 0.2,
+    emissive: i % 2 ? CYAN : BLUE,
+    emissiveIntensity: 0.55,
+  })
+  const mesh = new THREE.Mesh(geo, mat)
+  const a = (i / 8) * Math.PI * 2
+  const r = 2.55 + (i % 2) * 0.45
+  mesh.userData = { a, r, speed: 0.22 + (i % 4) * 0.05, yAmp: 0.55 + (i % 3) * 0.12 }
+  root.add(mesh)
+  satellites.push(mesh)
+}
+
+// Particle field denser
+const count = 420
+const positions = new Float32Array(count * 3)
+const colors = new Float32Array(count * 3)
+const cCyan = new THREE.Color(CYAN)
+const cBlue = new THREE.Color(BLUE)
+for (let i = 0; i < count; i++) {
+  const r = 2.2 + Math.random() * 7
+  const theta = Math.random() * Math.PI * 2
+  const phi = Math.acos(2 * Math.random() - 1)
+  positions[i * 3] = r * Math.sin(phi) * Math.cos(theta)
+  positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.65
+  positions[i * 3 + 2] = r * Math.cos(phi)
+  const col = Math.random() > 0.45 ? cCyan : cBlue
+  colors[i * 3] = col.r
+  colors[i * 3 + 1] = col.g
+  colors[i * 3 + 2] = col.b
+}
+const pGeo = new THREE.BufferGeometry()
+pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+const particles = new THREE.Points(
+  pGeo,
+  new THREE.PointsMaterial({
+    size: 0.028,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.85,
+    depthWrite: false,
+  }),
+)
+scene.add(particles)
+
+// Floor grid disc
+const grid = new THREE.Mesh(
+  new THREE.CircleGeometry(7.5, 64),
+  new THREE.MeshBasicMaterial({
+    color: CYAN,
+    transparent: true,
+    opacity: 0.045,
+    side: THREE.DoubleSide,
+  }),
+)
+grid.rotation.x = -Math.PI / 2
+grid.position.y = -2.1
+scene.add(grid)
+
+const gridHelper = new THREE.GridHelper(14, 28, 0x3de7ff, 0x1a2a44)
+gridHelper.position.y = -2.08
+gridHelper.material.transparent = true
+gridHelper.material.opacity = 0.22
+scene.add(gridHelper)
+
+function layoutScene() {
+  const mobile = window.innerWidth < 960
+  if (mobile) {
+    root.position.set(0, 0.55, 0)
+    root.scale.setScalar(0.92)
+    camera.position.set(0, 0.35, 7.4)
+    camera.fov = 52
+  } else {
+    root.position.set(1.85, 0.15, 0)
+    root.scale.setScalar(1.28)
+    camera.position.set(-0.35, 0.25, 6.0)
+    camera.fov = 46
+  }
+  camera.updateProjectionMatrix()
+}
+layoutScene()
 
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
 window.addEventListener('pointermove', (e) => {
@@ -126,50 +201,53 @@ window.addEventListener('pointermove', (e) => {
 })
 
 function onResize() {
-  const w = window.innerWidth
-  const h = window.innerHeight
-  camera.aspect = w / h
-  camera.updateProjectionMatrix()
-  renderer.setSize(w, h)
-  if (w < 860) {
-    group.position.set(0, 0.85, 0)
-    group.scale.setScalar(0.82)
-    camera.position.z = 5.8
-  } else {
-    group.position.set(1.55, 0.2, 0)
-    group.scale.setScalar(1)
-    camera.position.z = 5.2
-  }
+  camera.aspect = window.innerWidth / window.innerHeight
+  renderer.setSize(window.innerWidth, window.innerHeight)
+  layoutScene()
 }
 window.addEventListener('resize', onResize)
 
 const clock = new THREE.Clock()
+
 function tick() {
   const t = clock.getElapsedTime()
-  mouse.x += (mouse.tx - mouse.x) * 0.05
-  mouse.y += (mouse.ty - mouse.y) * 0.05
+  mouse.x += (mouse.tx - mouse.x) * 0.045
+  mouse.y += (mouse.ty - mouse.y) * 0.045
 
   if (!reduceMotion) {
-    ico.rotation.y = t * 0.18
-    ico.rotation.x = Math.sin(t * 0.22) * 0.12
-    wire.rotation.y = -t * 0.12
-    wire.rotation.z = t * 0.08
-    ringA.rotation.z = t * 0.15
-    ringB.rotation.y = t * 0.1
-    points.rotation.y = t * 0.02
+    core.rotation.y = t * 0.22
+    core.rotation.x = Math.sin(t * 0.35) * 0.18
+    coreWire.rotation.y = -t * 0.18
+    coreWire.rotation.z = t * 0.12
 
-    nodes.forEach((n, i) => {
-      const a = n.a + t * n.speed
-      n.mesh.position.x = Math.cos(a) * n.r
-      n.mesh.position.z = Math.sin(a) * n.r * 0.55
-      n.mesh.position.y = Math.sin(a * 1.7 + i) * 0.55
+    knot.rotation.x = t * 0.35
+    knot.rotation.y = t * 0.28
+    knotWire.rotation.x = t * 0.35
+    knotWire.rotation.y = t * 0.28
+
+    ring1.rotation.z = t * 0.25
+    ring2.rotation.y = -t * 0.18
+    ring3.rotation.z = t * 0.12
+
+    satellites.forEach((s, i) => {
+      const { a, r, speed, yAmp } = s.userData
+      const ang = a + t * speed
+      s.position.set(Math.cos(ang) * r, Math.sin(ang * 1.4 + i) * yAmp, Math.sin(ang) * r * 0.72)
+      s.rotation.x = t * (0.8 + i * 0.05)
+      s.rotation.y = t * (0.6 + i * 0.04)
     })
 
-    group.rotation.y = mouse.x * 0.35
-    group.rotation.x = mouse.y * 0.18
-    camera.position.x = mouse.x * 0.25
-    camera.position.y = 0.15 + mouse.y * 0.12
-    camera.lookAt(0.6, 0.1, 0)
+    particles.rotation.y = t * 0.035
+    particles.rotation.x = Math.sin(t * 0.1) * 0.05
+
+    neonA.intensity = 2.1 + Math.sin(t * 2.2) * 0.35
+    neonB.intensity = 1.5 + Math.cos(t * 1.8) * 0.3
+
+    root.rotation.y = mouse.x * 0.45
+    root.rotation.x = mouse.y * 0.22
+    camera.position.x = (window.innerWidth < 960 ? 0 : -0.35) + mouse.x * 0.35
+    camera.position.y = (window.innerWidth < 960 ? 0.35 : 0.25) + mouse.y * 0.2
+    camera.lookAt(window.innerWidth < 960 ? 0 : 1.1, 0.1, 0)
   }
 
   renderer.render(scene, camera)
@@ -177,7 +255,7 @@ function tick() {
 }
 tick()
 
-/* ---------------- scroll reveals ---------------- */
+/* reveals */
 const reveals = document.querySelectorAll('.reveal')
 const io = new IntersectionObserver(
   (entries) => {
@@ -188,29 +266,13 @@ const io = new IntersectionObserver(
       }
     })
   },
-  { threshold: 0.14, rootMargin: '0px 0px -8% 0px' },
+  { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
 )
 reveals.forEach((el, i) => {
-  el.style.transitionDelay = `${Math.min(i % 5, 4) * 70}ms`
+  el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`
   io.observe(el)
 })
 
-/* hero immediate */
 requestAnimationFrame(() => {
   document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('is-in'))
 })
-
-/* subtle project tilt */
-if (!reduceMotion) {
-  document.querySelectorAll('[data-tilt]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width - 0.5
-      const y = (e.clientY - r.top) / r.height - 0.5
-      el.style.transform = `translateY(${y * -4}px) translateX(${x * 4}px)`
-    })
-    el.addEventListener('pointerleave', () => {
-      el.style.transform = ''
-    })
-  })
-}
