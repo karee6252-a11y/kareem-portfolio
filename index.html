@@ -1,173 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#03050a" />
-  <meta name="description" content="Kareem Mousa — Full Stack Web Developer & IT Support. Production systems for multi-school groups." />
-  <title>Kareem Mousa — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kareem Mousa — Full Stack Developer</title>
+<meta name="description" content="Kareem Mousa, full-stack developer with a B.Sc. in Artificial Intelligence. Builds production systems: a learning platform serving 5,800+ users across four schools, a school accounting system, an ERP and website for a Saudi construction company, and a retail and repair system.">
+<meta property="og:title" content="Kareem Mousa — Full Stack Developer">
+<meta property="og:description" content="Production web systems for schools and companies, with live demos.">
+<meta property="og:image" content="https://kareem-portfolio-liart.vercel.app/img/og.jpg?v=3">
+<meta property="og:url" content="https://kareem-portfolio-liart.vercel.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kareem-portfolio-liart.vercel.app/img/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="fx-grid" aria-hidden="true"></div>
-  <div class="fx-glow" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
 
-  <header class="nav">
-    <a class="nav-brand" href="#top"><span>KM</span><em>//SYS</em></a>
-    <nav class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="https://github.com/karee6252-a11y" target="_blank" rel="noopener">GitHub ↗</a>
-  </header>
+<header class="nav">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#work">Projects</a>
+  <a href="#contact">Contact</a>
+</header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="hero-eyebrow reveal"><span class="pulse"></span> ONLINE · FULL STACK · AI</p>
-        <h1 class="hero-name reveal">
-          <span class="line">KAREEM</span>
-          <span class="line accent">MOUSA</span>
-        </h1>
-        <p class="hero-lead reveal">
-          Building next-gen production systems for multi-school groups —
-          accounting cores, learning platforms, and live institutional websites.
-        </p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="#work">Explore systems</a>
-          <a class="btn btn-ghost" href="mailto:karee6252@gmail.com">Initialize contact</a>
-        </div>
-        <div class="hero-stats reveal">
-          <div><strong>04+</strong><span>Live products</span></div>
-          <div><strong>03</strong><span>School groups</span></div>
-          <div><strong>AI</strong><span>Graduate</span></div>
-        </div>
-      </div>
-      <div class="hero-hint reveal" aria-hidden="true">
-        <span>DRAG / MOVE</span>
-        <span class="hint-bar"></span>
-        <span>3D CORE</span>
-      </div>
-    </section>
+<main>
 
-    <section class="work" id="work">
-      <div class="section-head reveal">
-        <p class="section-kicker">// SELECTED_SYSTEMS</p>
-        <h2>Deployed architecture<br /><span>in the field</span></h2>
-      </div>
+<!-- HERO -->
+<section class="hero" id="top">
+  <h1 class="hero-title"><span class="fit metal">Hi, I'm Kareem</span></h1>
+  <div class="hero-3d" aria-hidden="true"><canvas id="heroCanvas"></canvas><div class="orb"></div></div>
+  <img class="avatar" id="avatar" data-src="img/avatar.webp" width="1000" height="1000" alt="Kareem Mousa" hidden>
+  <p class="hero-tag">Full-stack developer<br>building systems that schools<br>&amp; companies run on</p>
+  <a class="grad-pill hero-cta" href="#contact">Contact me</a>
+</section>
 
-      <div class="project-list">
-        <article class="project reveal">
-          <div class="project-index">01</div>
-          <div class="project-body">
-            <h3>School Accounting System</h3>
-            <p>Multi-school Firebase/Firestore platform — collections, expenses, HR & payroll, debts, contractors, buses, and financial reporting.</p>
-            <div class="tags"><span>Firebase</span><span>Firestore</span><span>Finance</span><span>Multi-tenant</span></div>
-          </div>
-          <div class="project-links">
-            <a href="https://demo-accounting-eight.vercel.app" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/karee6252-a11y/demo-accounting" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
+<!-- ABOUT -->
+<section class="about" id="about">
+  <canvas id="iconsCanvas" aria-hidden="true"></canvas>
+  <h2 class="big-title metal">About me</h2>
+  <p class="reveal-text">I'm Kareem, a full-stack developer with a B.Sc. in Artificial Intelligence. I build the systems schools and companies run on every day — a learning platform used by 5,800+ people across four schools, the accounting system behind them, and an ERP for a construction company in Saudi Arabia.</p>
+  <dl class="about-stats">
+    <div><dd data-count="5844">5,844</dd><dt>Platform users</dt></div>
+    <div><dd data-count="4">4</dd><dt>Schools in production</dt></div>
+    <div><dd data-count="5">5</dd><dt>Systems · 4 live, 1 building</dt></div>
+  </dl>
+  <a class="grad-pill" href="#contact">Contact me</a>
+</section>
 
-        <article class="project reveal">
-          <div class="project-index">02</div>
-          <div class="project-body">
-            <h3>Educational Platform</h3>
-            <p>Full LMS experience with student, parent, teacher, and admin portals — dashboards, exams, assignments, and school ops.</p>
-            <div class="tags"><span>LMS</span><span>Portals</span><span>JavaScript</span><span>PWA</span></div>
-          </div>
-          <div class="project-links">
-            <a href="https://demo-platform-pi.vercel.app" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/karee6252-a11y/demo-platform" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
+<!-- SERVICES -->
+<section class="services" id="services">
+  <h2 class="big-title dark">Services</h2>
+  <ol class="svc">
+    <li><span class="n">01</span><div><h3>Web applications</h3><p>Complete products from the database to the interface: portals, dashboards, role-based access and installable PWAs.</p></div></li>
+    <li><span class="n">02</span><div><h3>Backend &amp; APIs</h3><p>Node.js, Express and NestJS APIs on PostgreSQL, with authentication, 2FA, rate limiting and push notifications.</p></div></li>
+    <li><span class="n">03</span><div><h3>Business systems</h3><p>Accounting, ERP, inventory and HR systems shaped around how the organization actually works.</p></div></li>
+    <li><span class="n">04</span><div><h3>Company websites</h3><p>Fast bilingual English/Arabic websites with their own admin panel, built on Next.js.</p></div></li>
+    <li><span class="n">05</span><div><h3>AI &amp; data</h3><p>Machine learning and computer vision with Python, TensorFlow, PyTorch and OpenCV.</p></div></li>
+  </ol>
+</section>
 
-        <article class="project reveal">
-          <div class="project-index">03</div>
-          <div class="project-body">
-            <h3>Bristol Language School</h3>
-            <p>Official public website for Bristol Language School — live in production for the school brand.</p>
-            <div class="tags"><span>Website</span><span>Brand</span><span>Vercel</span></div>
-          </div>
-          <div class="project-links">
-            <a href="https://bls-tau.vercel.app" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/karee6252-a11y/BLS" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
+<!-- PROJECTS: stacking cards -->
+<section class="work" id="work">
+  <h2 class="big-title metal">Projects</h2>
+  <div class="stack">
 
-        <article class="project reveal">
-          <div class="project-index">04</div>
-          <div class="project-body">
-            <h3>Cardiff International School</h3>
-            <p>Public web presence for Cardiff International School — clean institutional storytelling and structure.</p>
-            <div class="tags"><span>Website</span><span>Education</span><span>Vercel</span></div>
-          </div>
-          <div class="project-links">
-            <a href="https://cardiff-school-five.vercel.app" target="_blank" rel="noopener">Live</a>
-            <a href="https://github.com/karee6252-a11y/Cardiff-school" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p class="section-kicker">// PROFILE</p>
-          <h2>Built for real ops.<br /><span>Engineered to scale.</span></h2>
-          <p>
-            Full Stack Web Developer & IT Support specialist with a B.Sc. in Artificial Intelligence.
-            Shipping and maintaining production systems for a multi-school group —
-            from database architecture and UI to device maintenance and CCTV.
-          </p>
-          <p>
-            Strong background in AI, embedded systems, and end-to-end product delivery
-            with leadership across academic and professional projects.
-          </p>
-        </div>
-        <div class="about-skills reveal">
-          <div class="skill-block">
-            <h4>Stack</h4>
-            <p>HTML · CSS · JavaScript · REST APIs · Firebase/Firestore · Git · Vercel · Three.js</p>
-          </div>
-          <div class="skill-block">
-            <h4>Engineering</h4>
-            <p>Python · C++ · C# · MongoDB · MySQL · TensorFlow · PyTorch · OpenCV</p>
-          </div>
-          <div class="skill-block">
-            <h4>Field</h4>
-            <p>IT Support · Hardware/Software · Arduino · CCTV Systems · Multi-school ops</p>
-          </div>
+    <article class="card" id="lms">
+      <header class="c-head">
+        <span class="c-num">01</span>
+        <div class="c-name"><small>Client · Bristol, Cardiff International, Stanford, Stanford 2</small><h3>School Learning Platform</h3></div>
+        <a class="out-pill" href="https://stanford-lms-demo.vercel.app" target="_blank" rel="noopener">Live demo</a>
+      </header>
+      <p class="c-desc">One platform, deployed per school, serving <b>5,844 users</b> (Stanford 1,966 · Bristol 1,631 · Stanford 2 1,135 · Cardiff International 1,112) — admins, teachers, students and parents, each with their own portal. Exams with auto-grading, assignments, attendance, timetables, messaging, push notifications and leaderboards.</p>
+      <ul class="chips"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>JavaScript</li><li>JWT + 2FA</li><li>Web Push</li><li>PWA</li><li>Nginx</li><li>PM2</li><li>Playwright</li></ul>
+      <div class="c-media" data-viewer>
+        <img class="main" src="img/lms-admin.webp" width="1600" height="1000" alt="Admin dashboard of the learning platform" loading="lazy">
+        <div class="tabs" role="group" aria-label="Choose a screen">
+          <button type="button" aria-pressed="true" data-src="img/lms-admin.webp" data-alt="Admin dashboard">Admin</button>
+          <button type="button" aria-pressed="false" data-src="img/lms-teacher.webp" data-alt="Teacher dashboard">Teacher</button>
+          <button type="button" aria-pressed="false" data-src="img/lms-exams.webp" data-alt="Exam builder">Exams</button>
+          <button type="button" aria-pressed="false" data-src="img/lms-student.webp" data-alt="Student dashboard">Student</button>
+          <button type="button" aria-pressed="false" data-src="img/lms-parent.webp" data-alt="Parent dashboard">Parent</button>
         </div>
       </div>
-    </section>
+    </article>
 
-    <section class="contact" id="contact">
-      <div class="contact-inner reveal">
-        <p class="section-kicker">// CONTACT_LINK</p>
-        <h2>Ready to ship<br /><span>the next system.</span></h2>
-        <div class="contact-row">
-          <a href="mailto:karee6252@gmail.com">karee6252@gmail.com</a>
-          <a href="https://github.com/karee6252-a11y" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/karee-undefined-95b186369" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="tel:+201015319782">01015319782</a>
+    <article class="card" id="accounting">
+      <header class="c-head">
+        <span class="c-num">02</span>
+        <div class="c-name"><small>Client · the same four schools</small><h3>School Accounting System</h3></div>
+        <a class="out-pill" href="https://school-accounting-demo.vercel.app" target="_blank" rel="noopener">Live demo</a>
+      </header>
+      <p class="c-desc">The daily finance and admin system of four schools, in Arabic: fee collection, student debts, expenses, buses, HR, uniform sales, QR event tickets, Excel/PDF reports and an all-schools view for management.</p>
+      <ul class="chips"><li>JavaScript</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>Vercel serverless functions</li><li>Web Push</li><li>PWA</li></ul>
+      <div class="c-media" data-viewer>
+        <img class="main" src="img/acc-dashboard.webp" width="1600" height="1000" alt="Accounting dashboard" loading="lazy">
+        <div class="tabs" role="group" aria-label="Choose a screen">
+          <button type="button" aria-pressed="true" data-src="img/acc-dashboard.webp" data-alt="Accounting dashboard">Dashboard</button>
+          <button type="button" aria-pressed="false" data-src="img/acc-allschools.webp" data-alt="All schools view">All schools</button>
+          <button type="button" aria-pressed="false" data-src="img/acc-collection.webp" data-alt="Daily collection">Collection</button>
+          <button type="button" aria-pressed="false" data-src="img/acc-hr.webp" data-alt="HR">HR</button>
+          <button type="button" aria-pressed="false" data-src="img/acc-analytics.webp" data-alt="Analytics">Analytics</button>
         </div>
       </div>
-    </section>
-  </main>
+    </article>
 
-  <footer class="footer">
-    <span>© 2026 KAREEM MOUSA</span>
-    <span>FULL STACK · IT SUPPORT · AI</span>
-  </footer>
+    <article class="card" id="kacsite">
+      <header class="c-head">
+        <span class="c-num">03</span>
+        <div class="c-name"><small>Client · Kayaan Advanced Company, Saudi Arabia</small><h3>KAC Corporate Website</h3></div>
+        <a class="out-pill" href="https://kayaan-advanced.com" target="_blank" rel="noopener">Visit site</a>
+      </header>
+      <p class="c-desc">Bilingual English/Arabic website for a contracting and precast company, with a custom admin CMS for projects, products, catalogues, news and quote requests, media uploads, SEO metadata and a sitemap.</p>
+      <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Neon PostgreSQL</li><li>Cloudinary</li><li>Zod</li><li>Vercel</li></ul>
+      <div class="c-media" data-viewer>
+        <img class="main" src="img/kac-site.webp" width="1600" height="1000" alt="KAC website home page" loading="lazy">
+        <div class="tabs" role="group" aria-label="Choose a screen">
+          <button type="button" aria-pressed="true" data-src="img/kac-site.webp" data-alt="KAC website home page">Home</button>
+          <button type="button" aria-pressed="false" data-src="img/kac-site-2.webp" data-alt="Precast manufacturing page">Precast</button>
+        </div>
+      </div>
+    </article>
 
-  <script type="module" src="/src/main.js"></script>
+    <article class="card" id="kacone">
+      <header class="c-head">
+        <span class="c-num">04</span>
+        <div class="c-name"><small>Client · Kayaan Advanced Company · in development</small><h3>KAC ONE — Construction ERP</h3></div>
+        <span class="out-pill muted-pill">Private</span>
+      </header>
+      <p class="c-desc">An Arabic, right-to-left ERP that follows the work from the tender through projects, precast factory production and the storage yard, with HR, payroll and approvals across the company.</p>
+      <ul class="chips"><li>Next.js</li><li>NestJS</li><li>TypeScript</li></ul>
+      <div class="c-media flow-media">
+        <ol class="flow"><li><b>Tenders</b><span>bids &amp; pricing</span></li><li><b>Projects</b><span>contracts &amp; execution</span></li><li><b>Factory</b><span>precast production</span></li><li><b>Yard</b><span>storage &amp; dispatch</span></li></ol>
+        <p class="flow-x"><span>HR</span><span>Payroll</span><span>Approvals</span><span>Notifications</span><span>Dashboard</span></p>
+      </div>
+    </article>
+
+    <article class="card" id="twom">
+      <header class="c-head">
+        <span class="c-num">05</span>
+        <div class="c-name"><small>Client · 2M Electronics · freelance</small><h3>Retail &amp; Repair System</h3></div>
+        <span class="out-pill muted-pill">Private</span>
+      </header>
+      <p class="c-desc">Sales, repairs and stock for an electronics store: barcode and QR scanning, invoices, repair tracking, staff roles with an audit log, and a Node.js print agent for the shop's thermal printers.</p>
+      <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Firebase / Cloud Firestore</li><li>Node.js print agent</li><li>PWA</li><li>Vercel</li></ul>
+      <div class="c-media flow-media">
+        <ol class="flow"><li><b>Scan</b><span>barcode / QR</span></li><li><b>Invoice</b><span>stock updates</span></li><li><b>Repair</b><span>status timeline</span></li><li><b>Print</b><span>thermal receipt</span></li></ol>
+        <p class="flow-x"><span>Roles</span><span>Audit log</span><span>Reports</span><span>Excel export</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ALL WORK -->
+<section class="all" id="all">
+  <h2 class="big-title metal">All work</h2>
+  <ul class="all-list">
+    <li><a href="https://stanford-lms-demo.vercel.app" target="_blank" rel="noopener"><span>School learning platform</span><i>Live demo ↗</i></a></li>
+    <li><a href="https://school-accounting-demo.vercel.app" target="_blank" rel="noopener"><span>School accounting system</span><i>Live demo ↗</i></a></li>
+    <li><a href="https://kayaan-advanced.com" target="_blank" rel="noopener"><span>KAC corporate website</span><i>Visit ↗</i></a></li>
+    <li><a href="#kacone"><span>KAC ONE — construction ERP</span><i>In development</i></a></li>
+    <li><a href="#twom"><span>2M Electronics retail &amp; repair</span><i>Private</i></a></li>
+    <li><div><span>Brain tumor detection — CNN</span><i>AI · Python</i></div></li>
+    <li><div><span>Smart energy distribution</span><i>Graduation project</i></div></li>
+    <li><div><span>Hospital management system</span><i>Academic</i></div></li>
+    <li><div><span>Obstacle-avoiding car</span><i>Arduino</i></div></li>
+    <li><div><span>Fire-fighting drone</span><i>Arduino</i></div></li>
+  </ul>
+</section>
+
+<!-- STACK MARQUEE -->
+<section class="marquee" aria-label="Technologies">
+  <div class="mq"><div class="mq-track">
+    <span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>NestJS</span><span>PostgreSQL</span><span>Firebase</span><span>Tailwind</span><span>Three.js</span><span>Python</span><span>TensorFlow</span>
+    <span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">NestJS</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">Tailwind</span><span aria-hidden="true">Three.js</span><span aria-hidden="true">Python</span><span aria-hidden="true">TensorFlow</span>
+  </div></div>
+</section>
+
+<!-- SKILLS (same categories as the CV) -->
+<section class="skills" id="skills">
+  <h2 class="big-title metal">Skills</h2>
+  <dl class="sk-list">
+    <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, SQL, C++, C#</dd></div>
+    <div><dt>Frontend</dt><dd>HTML, CSS, React, Next.js, Tailwind CSS, Progressive Web Apps (PWA), responsive and RTL (Arabic/English) UI, Three.js</dd></div>
+    <div><dt>Backend</dt><dd>Node.js, Express, NestJS, REST APIs, JWT authentication, two-factor authentication (2FA), role-based access control, Web Push notifications</dd></div>
+    <div><dt>Databases</dt><dd>PostgreSQL (incl. Neon), Firebase / Cloud Firestore, MongoDB, MySQL</dd></div>
+    <div><dt>DevOps &amp; Tools</dt><dd>Git, GitHub, Vercel, VPS deployment (Nginx, PM2), Cloudinary, Playwright testing</dd></div>
+    <div><dt>AI &amp; Data</dt><dd>TensorFlow, Keras, PyTorch, Scikit-learn, OpenCV, Pandas, NumPy, Matplotlib</dd></div>
+    <div><dt>Embedded &amp; IT</dt><dd>Arduino, hardware and software troubleshooting, CCTV systems</dd></div>
+    <div><dt>Spoken</dt><dd>Arabic — native · English — professional working proficiency</dd></div>
+  </dl>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp" id="experience">
+  <h2 class="big-title metal">Experience</h2>
+  <ul class="exp-list">
+    <li><span class="when">January 2026 — Present</span><div><h3>Full Stack Developer &amp; IT Support</h3><p>Bristol Language School — Multi-School Group (Bristol, Cardiff International, Stanford, Stanford 2). Built and run the learning platform and the accounting system for all four schools, plus helpdesk and CCTV.</p></div></li>
+    <li><span class="when">Client work</span><div><h3>Kayaan Advanced Company · Saudi Arabia</h3><p>Corporate website (live) and the KAC ONE ERP (in development).</p></div></li>
+    <li><span class="when">Freelance</span><div><h3>2M Electronics</h3><p>Sales, repair and inventory system with an on-site print agent.</p></div></li>
+    <li><span class="when">2025</span><div><h3>B.Sc. Artificial Intelligence</h3><p>New Mansoura University. Courses: Front-End Web Development (ITI), Technology Fundamentals and Web Basics (FDTC), Robotics Fundamentals (GATEIN).</p></div></li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="big-title metal"><span class="fit">Let's talk</span></h2>
+  <a class="mail" href="mailto:karee6252@gmail.com">karee6252@gmail.com</a>
+  <p class="c-links">
+    <a href="tel:+201015319782">+20 101 531 9782</a>
+    <a href="https://www.linkedin.com/in/kareem-mousa-a926773a8" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/karee6252-a11y" target="_blank" rel="noopener">GitHub</a>
+    <a href="Kareem_Mousa_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+  </p>
+  <footer class="foot"><span>© 2026 Kareem Ali Ali Mousa</span><span>Demos use fictional data</span></footer>
+</section>
+
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="main.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
